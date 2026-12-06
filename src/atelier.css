@@ -159,3 +159,25 @@ footer details{margin:0;border:0;border-bottom:1px solid var(--line)}footer summ
 .w1{background:linear-gradient(90deg,#0d1420 40%,#0d1420d0),url(/__l5e/assets-v1/34004d66-ec80-49d1-bf0b-9ca3389706f8/batiment.jpg) center/cover}
 .w2{background:linear-gradient(270deg,#0d1420 40%,#0d1420d0),url(/__l5e/assets-v1/a4a67c90-080f-42a6-aa7d-f84d1add5781/garage.jpg) center/cover}
 .w3{background:linear-gradient(90deg,#0d1420 40%,#0d1420d0),url(/__l5e/assets-v1/6d9ca9eb-7e30-4cac-a8bb-2189927e1bca/institut.jpg) center/cover}
+
+/* v3 : plus d'images */
+.himg{opacity:.9!important;mix-blend-mode:normal!important;object-position:70% center}
+.hero:before{background:linear-gradient(90deg,#0e1622f2 0%,#0e1622c0 38%,#0e162240 70%,#0e162210),linear-gradient(180deg,transparent 55%,#0e1622)!important}
+.pimg{position:absolute;right:clamp(20px,8vw,140px);top:50%;transform:translateY(-50%);width:min(40vw,560px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 40px 80px #0e162266;z-index:1}
+.panel .num{right:auto;left:40vw}
+@media (max-width:800px){.pimg{position:relative;right:auto;top:auto;transform:none;width:100%;margin:0 0 26px;order:-1}.panel .num{left:auto;right:4vw}}
+.gal{background:var(--ink)}
+.gg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.gg figure{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.gg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--e)}
+.gg figure:hover img{transform:scale(1.05)}
+.gg figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,#0e1622f0);color:var(--bone);font-size:.95rem}
+.g1{grid-column:span 4;aspect-ratio:16/10}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 4;aspect-ratio:16/7}
+@media (max-width:800px){.gg{grid-template-columns:1fr}.g1,.g2,.g3{grid-column:auto;grid-row:auto;aspect-ratio:4/3}}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start;margin-top:40px}
+.cimg{margin:0;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.cimg img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.cimg figcaption{position:absolute;left:16px;bottom:16px;background:var(--ink);color:var(--bone);padding:8px 14px;border-radius:99px;font-size:.85rem}
+.cgrid #fm{margin-top:0}
+@media (max-width:800px){.cgrid{grid-template-columns:1fr}.cimg img{aspect-ratio:16/10}}
+#fx{z-index:0!important}
