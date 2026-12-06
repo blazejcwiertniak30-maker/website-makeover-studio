@@ -1,23 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import atelierCss from "../atelier.css?url";
+import { atelierMarkup } from "../lib/atelier-markup";
+import { startAtelier } from "../lib/atelier-script";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Atelier Lumen | Votre site est un film";
+const description =
+  "Atelier Lumen crée des sites cinématographiques pour les entreprises. Votre maquette est 100 % gratuite. Offres dès 249 €.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#14110f" },
+    ],
+    links: [{ rel: "stylesheet", href: atelierCss }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  useEffect(() => {
+    startAtelier();
+  }, []);
+  return <div dangerouslySetInnerHTML={{ __html: atelierMarkup }} />;
 }
