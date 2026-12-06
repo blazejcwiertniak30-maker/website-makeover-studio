@@ -25,8 +25,8 @@ float F(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.1+7.;a*=.5;
 void main(){vec2 u=gl_FragCoord.xy/r,p=(gl_FragCoord.xy-.5*r)/r.y,q=p-vec2(.5+(m-.5)*.35,.55);
 float g=F(p*2.2+vec2(t*.04,-t*.03)+s*.5),a=atan(q.y,q.x);
 float sh=pow(.5+.5*sin(a*13.+t*.25+g*5.),4.)*smoothstep(1.5,.0,length(q));
-vec3 c=vec3(.10,.065,.055)+sh*vec3(1.,.52,.3)*.9+g*vec3(.55,.2,.08)*(.35+u.y*.65)*1.0;
-c+=pow(sh,2.)*vec3(.9,.8,.7)*.2;c*=1.-.3*length(u-.5);gl_FragColor=vec4(c,1.);}`));
+vec3 c=vec3(.045,.07,.11)+sh*vec3(.85,.72,.48)*.7+g*vec3(.18,.24,.36)*(.35+u.y*.65)*1.0;
+c+=pow(sh,2.)*vec3(.9,.85,.75)*.15;c*=1.-.3*length(u-.5);gl_FragColor=vec4(c,1.);}`));
  gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
  const U=n=>gl.getUniformLocation(pr,n),Lr=U("r"),Lt=U("t"),Ls=U("s"),Lm=U("m");
@@ -34,7 +34,7 @@ c+=pow(sh,2.)*vec3(.9,.8,.7)*.2;c*=1.-.3*length(u-.5);gl_FragColor=vec4(c,1.);}`
  size();addEventListener("resize",size);
  (function f(t){if(run){mx+=(px-mx)*.05;gl.uniform2f(Lr,cv.width,cv.height);gl.uniform1f(Lt,t/1000);gl.uniform1f(Ls,cl(scrollY/innerHeight));gl.uniform1f(Lm,mx);gl.drawArrays(gl.TRIANGLES,0,3)}if(!rm)requestAnimationFrame(f)})(2000);
  new IntersectionObserver(e=>run=e[0].isIntersecting).observe(cv)}
-else cv.style.background="radial-gradient(60% 70% at 70% 20%,#e2562b55,transparent 70%)";
+else cv.style.background="radial-gradient(60% 70% at 70% 20%,#c9a96e55,transparent 70%)";
 addEventListener("pointermove",e=>{px=e.clientX/innerWidth});
 /* titre du hero : lettres une à une */
 const h1=$(".hero h1");h1.setAttribute("aria-label",h1.textContent.trim().replace(/\s+/g," "));
