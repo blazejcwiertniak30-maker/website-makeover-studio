@@ -76,5 +76,9 @@ fm.addEventListener("submit",async e=>{e.preventDefault();st.textContent="";let 
  const b=$("#send");b.disabled=true;
  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});if(!r.ok)throw 0;st.textContent="Merci, votre demande a bien été envoyée. Nous revenons vers vous.";fm.reset()}
  catch(_){st.textContent="L’envoi a échoué. Réessayez dans un instant."}b.disabled=false});
+/* 8. animations ajoutées : inclinaison 3D, parallaxe, étincelles */
+if(!rm){if(fine){$$(".w,.act,.gg figure,.cimg").forEach(e=>{e.addEventListener("pointermove",v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5;e.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});e.addEventListener("pointerleave",()=>e.style.transform="")});
+ addEventListener("click",e=>{for(let i=0;i<10;i++){const s=document.createElement("i");s.className="spark";const a=Math.random()*6.28,d=30+Math.random()*50;s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),900)}})}
+ const pis=$$(".pimg,.cimg img");const par=()=>{pis.forEach(im=>{const r=im.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.objectPosition=`50% ${50+k*20}%`})};addEventListener("scroll",par,{passive:true});par()}
 })();
 }
