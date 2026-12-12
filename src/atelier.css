@@ -181,3 +181,10 @@ footer details{margin:0;border:0;border-bottom:1px solid var(--line)}footer summ
 .cgrid #fm{margin-top:0}
 @media (max-width:800px){.cgrid{grid-template-columns:1fr}.cimg img{aspect-ratio:16/10}}
 #fx{z-index:0!important}
+/* v4 : finitions */
+[data-r] img{transform:scale(1.08);transition:transform 1.8s var(--e),filter 1.8s var(--e);filter:saturate(.85)}
+[data-r].in img{transform:scale(1);filter:none}
+.gg figure:hover img{transform:scale(1.05)!important}
+.himg{animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateX(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.himg{animation:none}[data-r] img{transform:none}}
